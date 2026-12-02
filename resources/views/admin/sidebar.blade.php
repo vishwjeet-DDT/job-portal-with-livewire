@@ -52,8 +52,17 @@ foreach (Role::all() as $role) {
             <i class="ri-creative-commons-by-line"></i>
             HTML,
             'link' => route('admin.candidates.index'),
-            'is_active' => Request::is('admin/candidates/*') || Request::is('admin/candidates'),
+            'is_active' => (Request::is('admin/candidates/*') && !Request::is('admin/candidates/hot-list')) || Request::is('admin/candidates'),
             'permission' => 'candidates.index',
+        ],
+        [
+           'title' => 'Hot List',
+            'icon' => <<<HTML
+            <i class="ri-fire-line"></i>
+            HTML,
+            'link' => route('admin.candidates.hot-list'),
+            'is_active' => Request::is('admin/candidates/hot-list'),
+            'permission' => 'candidates.hot-list',
         ],
         [
            'title' => 'Resume Inbox',

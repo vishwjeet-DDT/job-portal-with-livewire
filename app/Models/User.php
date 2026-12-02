@@ -69,6 +69,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_hot' => 'boolean',
+            'hot_listed_at' => 'datetime',
         ];
     }
 
@@ -188,6 +190,25 @@ class User extends Authenticatable
     public function getJobTitleAttribute()
     {
         return $this->employments->pluck('job_title')->implode(', ') ?? null;
+    }
+
+    public function scopeHot($query)
+    {
+        return $query->where('is_hot', true);
+    }
+
+    /**
+     * Mobile number in international format (digits only) for WhatsApp / SMS links.
+     * Assumes India (+91) when a 10-digit local number is stored.
+     */
+    public function getWhatsappNumberAttribute(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->mobile_number);
+        if ($digits === '') {
+            return null;
+        }
+        $digits = ltrim($digits, '0');
+        return strlen($digits) === 10 ? '91' . $digits : $digits;
     }
 
     public function notes()

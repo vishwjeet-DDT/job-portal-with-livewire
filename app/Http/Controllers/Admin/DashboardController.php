@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\{Job,Employer,Candidate};
+use App\Models\{Job,Employer,Candidate,User};
 
 class DashboardController extends Controller
 {
@@ -15,6 +15,7 @@ class DashboardController extends Controller
       $total['employer'] = Employer::count();
       $total['candidate'] = Candidate::count();
 
+      $total['hot'] = User::role('Candidates')->hot()->count();
 
       return view('admin.dashboard',compact('total'));
    }

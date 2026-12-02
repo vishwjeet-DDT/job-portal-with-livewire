@@ -17,6 +17,8 @@ Route::resource('industries',IndustryController::class);
 Route::resource('functional-areas',FuncationalAreaController::class);
 Route::resource('roles', RoleController::class);
 Route::resource('permissions', PermissionController::class);
+Route::get('candidates/hot-list',[CandidateController::class,'hotList'])->name('candidates.hot-list');
+Route::post('candidates/{id}/toggle-hot',[CandidateController::class,'toggleHot'])->name('candidates.toggle-hot');
 Route::resource('candidates',CandidateController::class);
 Route::resource('languages',LanguagController::class);
 Route::resource('skills',SkillController::class);

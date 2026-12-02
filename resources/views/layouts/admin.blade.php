@@ -315,6 +315,28 @@
     });
 
 
+    $(document).on('click', '.hot-toggle-button', function () {
+        const btn = $(this);
+        const tableId = btn.data('table');
+        $.ajax({
+            url: btn.data('url'),
+            type: "POST",
+            data: { _token: "{{ csrf_token() }}" },
+            success: function (response) {
+                Swal.fire({ icon: 'success', title: response.message, timer: 1500, showConfirmButton: false });
+                if (tableId && $('#' + tableId).length) {
+                    $('#' + tableId).DataTable().ajax.reload(null, false);
+                } else {
+                    location.reload();
+                }
+            },
+            error: function (xhr) {
+                Swal.fire("Error!", xhr.responseJSON?.message ?? "Something went wrong.", "error");
+            }
+        });
+    });
+
+
     window.addEventListener('success', event => {
         // Swal.fire({
         //     icon: 'success',
